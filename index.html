@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#160b2d"><meta name="description" content="QUEM É? - descubra quem está blefando.">
+<link rel="manifest" href="/manifest.json"><link rel="stylesheet" href="/style.css">
+<title>QUEM É? — Jogo de impostor</title>
+</head>
+<body>
+<div class="glow"></div>
+<header><div class="brand">QUEM <span>É?</span></div><div class="tag">JOGO DE DEDUÇÃO</div></header>
+<main id="app">
+<section class="panel" id="home">
+  <div class="eyebrow">UM JOGO. MUITOS SEGREDOS.</div>
+  <h1>Quem está<br><span>blefando?</span></h1>
+  <p class="muted">Entre na sala, descubra sua palavra e encontre o impostor.</p>
+  <div class="actions">
+    <button class="primary" id="createBtn">Criar sala (TV / Tablet)</button>
+    <button class="secondary" id="joinBtn">Entrar em uma sala</button>
+  </div>
+  <p class="small">O anfitrião controla a partida. Cada jogador vê apenas o próprio segredo.</p>
+</section>
+
+<section class="panel hidden" id="host">
+  <div class="eyebrow">PAINEL DO ANFITRIÃO</div><h2>Sua sala está pronta</h2>
+  <div class="roomcode" id="hostCode">------</div>
+  <p class="muted">Escaneie o QR Code ou digite o código no celular.</p>
+  <div class="qrwrap"><img id="qr" alt="QR Code para entrar na sala"></div>
+  <div class="subheading">JOGADORES NA SALA <b id="playerCount">0</b></div>
+  <div id="hostPlayers" class="players"></div>
+  <button class="primary full" id="startBtn">Iniciar partida</button>
+  <p class="small" id="hostHint">Mínimo de 3 jogadores. Até 4: 1 impostor. Acima de 4: 2 impostores.</p>
+  <div id="hostGame" class="hidden">
+    <div class="round">RODADA <strong id="roundNum">1</strong> / 5</div><div class="timer" id="timer">01:00</div>
+    <p class="muted">Conversem e deem pistas sem revelar a palavra!</p>
+    <button class="primary full" id="nextBtn">Próxima rodada</button>
+    <p class="small" id="voteStatus"></p>
+  </div>
+  <div id="hostResult" class="hidden"></div>
+</section>
+
+<section class="panel hidden" id="join">
+  <div class="eyebrow">ENTRAR NA PARTIDA</div><h2>Entre na sua sala</h2>
+  <label>Seu nome</label><input id="playerName" maxlength="18" placeholder="Como quer ser chamado?">
+  <label>Código da sala</label><input id="roomCode" maxlength="6" placeholder="Ex.: A1B2C3" autocapitalize="characters">
+  <button class="primary full" id="enterBtn">Entrar na sala</button>
+  <button class="textbtn" id="backBtn">Voltar</button><p class="error" id="joinError"></p>
+</section>
+
+<section class="panel hidden" id="player">
+  <div class="eyebrow">SEU CARTÃO SECRETO</div><h2 id="welcome">Você entrou!</h2>
+  <p class="muted" id="playerInstruction">Espere o anfitrião iniciar a partida.</p>
+  <div id="secretArea" class="hidden">
+    <div class="secret-card" id="secretCard">
+      <div class="secret-emoji" id="secretEmoji">❔</div>
+      <div class="role" id="secretRole">SEU PAPEL</div>
+      <div class="secret-word" id="secretWord">Toque para revelar</div>
+      <p class="small">Ninguém deve olhar a tela de outra pessoa.</p>
+    </div>
+    <button class="secondary full" id="revealBtn">Revelar meu segredo</button>
+    <p class="small">Guarde sua palavra. Dê pistas sem falar exatamente o que é.</p>
+  </div>
+  <div id="playerVote" class="hidden"><h3>Quem você acha que é o impostor?</h3><div id="voteList" class="players"></div><p id="voteMessage" class="small"></p></div>
+  <div id="playerFinished" class="hidden"><h2>Votação encerrada!</h2><p class="muted">Olhe para a tela principal para descobrir o resultado.</p></div>
+</section>
+</main>
+<footer>QUEM É? <span>•</span> Jogue junto. Pense rápido. Desconfie de todos.</footer>
+<script src="/socket.io/socket.io.js"></script><script src="/app.js"></script>
+</body></html>
